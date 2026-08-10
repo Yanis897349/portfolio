@@ -3,16 +3,13 @@ import { SparklesText } from "@/components/magicui/sparkles-text";
 import { TypedIntro } from "@/components/magicui/typing-animation";
 import { ProjectShowcase } from "@/components/project-showcase";
 import { experiences, links, projects } from "@/lib/content";
-
-const productionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ??
-  (productionUrl ? `https://${productionUrl}` : "http://localhost:3000");
+import { siteUrl } from "@/lib/site";
 
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Yanis Kernoua",
-  url: siteUrl,
+  url: siteUrl.toString(),
   email: "mailto:yanis.kernoua@epitech.eu",
   address: {
     "@type": "PostalAddress",
@@ -68,7 +65,9 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(personSchema).replace(/</g, "\\u003c"),
+        }}
       />
 
       <div className="document-shell" id="top">

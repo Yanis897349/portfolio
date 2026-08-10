@@ -1,6 +1,38 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+test("publishes crawl metadata and hardened document headers", async ({ page }) => {
+  const response = await page.goto("/");
+  expect(response).not.toBeNull();
+
+  const origin = new URL(page.url()).origin;
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    origin,
+  );
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+    "content",
+    origin,
+  );
+
+  const headers = response!.headers();
+  expect(headers["x-content-type-options"]).toBe("nosniff");
+  expect(headers["x-frame-options"]).toBe("DENY");
+  expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+  expect(headers["permissions-policy"]).toBe(
+    "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+  );
+  expect(headers["x-powered-by"]).toBeUndefined();
+
+  const robotsResponse = await page.request.get("/robots.txt");
+  expect(robotsResponse.ok()).toBeTruthy();
+  expect(await robotsResponse.text()).toContain(`Sitemap: ${origin}/sitemap.xml`);
+
+  const sitemapResponse = await page.request.get("/sitemap.xml");
+  expect(sitemapResponse.ok()).toBeTruthy();
+  expect(await sitemapResponse.text()).toContain(`<loc>${origin}/</loc>`);
+});
+
 test("publishes the expected portfolio links and resume", async ({ page }) => {
   const hydrationErrors: string[] = [];
   page.on("console", (message) => {
@@ -110,6 +142,12 @@ test("touch layouts retain project details without a floating preview", async ({
 
 test("reduced motion uses a stationary preview", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name.includes("mobile"), "Desktop preview assertion.");
+  const browserErrors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") browserErrors.push(message.text());
+  });
+  page.on("pageerror", (error) => browserErrors.push(error.message));
+
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
@@ -124,6 +162,7 @@ test("reduced motion uses a stationary preview", async ({ page }, testInfo) => {
   ]);
   await expect(page.locator(".typing-animation-cursor")).toHaveCount(0);
   await expect(page.locator('[data-highlighter-state="visible"]')).toHaveCount(3);
+  expect(browserErrors).toEqual([]);
 });
 
 test("has no automatically detectable accessibility violations", async ({ page }) => {

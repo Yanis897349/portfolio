@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 
+import { siteUrl } from "@/lib/site";
+
 import "./globals.css";
 
 const inter = Inter({
@@ -10,18 +12,17 @@ const inter = Inter({
   axes: ["opsz"],
 });
 
-const productionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ??
-  (productionUrl ? `https://${productionUrl}` : "http://localhost:3000");
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: siteUrl,
   title: "Yanis Kernoua, Software Engineer",
   description:
     "Portfolio of Yanis Kernoua, a Paris-based software engineer working across full-stack products, systems, and AI.",
   applicationName: "Yanis Kernoua",
   authors: [{ name: "Yanis Kernoua" }],
   creator: "Yanis Kernoua",
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "Yanis Kernoua",
     "software engineer",
@@ -33,6 +34,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
+    url: "/",
     locale: "en_US",
     title: "Yanis Kernoua, Software Engineer",
     description: "Full-stack products, systems, and AI.",

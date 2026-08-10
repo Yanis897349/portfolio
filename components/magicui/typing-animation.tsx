@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useState, useSyncExternalStore } from "react";
 import { useReducedMotion } from "motion/react";
 
 import { Highlighter } from "@/components/magicui/highlighter";
@@ -118,6 +118,15 @@ const introTimeline = introLines.reduce<TimelineLine[]>((timeline, line) => {
 }, []);
 
 const totalCharacters = introTimeline.at(-1)?.end ?? 0;
+const subscribeToHydration = () => () => {};
+
+function useHasHydrated() {
+  return useSyncExternalStore(
+    subscribeToHydration,
+    () => true,
+    () => false,
+  );
+}
 
 interface TypedIntroProps {
   headingId: string;
@@ -131,7 +140,9 @@ export function TypedIntro({
   delay = 100,
 }: TypedIntroProps) {
   const [typedCharacters, setTypedCharacters] = useState(0);
-  const shouldReduceMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion();
+  const hasHydrated = useHasHydrated();
+  const shouldReduceMotion = hasHydrated && Boolean(prefersReducedMotion);
 
   useEffect(() => {
     let characterIndex = 0;

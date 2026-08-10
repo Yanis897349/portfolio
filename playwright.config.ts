@@ -24,7 +24,10 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npx --yes pnpm@11.21.0 dev --hostname localhost --port ${port}`,
+    command: `mise exec -- pnpm dev --hostname localhost --port ${port}`,
+    env: {
+      NEXT_PUBLIC_SITE_URL: baseURL,
+    },
     url: baseURL,
     reuseExistingServer: true,
     timeout: 120_000,

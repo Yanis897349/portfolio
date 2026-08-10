@@ -1,12 +1,13 @@
-# Yanis Kernoua Portfolio
+# Portfolio
 
 A minimal editorial portfolio built with Next.js, TypeScript, Tailwind CSS, and Motion.
 
 ## Development
 
 ```bash
-npx --yes pnpm@11.21.0 install
-npx --yes pnpm@11.21.0 dev
+mise install
+mise exec -- pnpm install --frozen-lockfile
+mise exec -- pnpm dev
 ```
 
 The site is static-rendered and has no backend or runtime GitHub dependency. Set
@@ -16,9 +17,10 @@ Vercel deployments use `VERCEL_PROJECT_PRODUCTION_URL` automatically.
 ## Verification
 
 ```bash
-npx --yes pnpm@11.21.0 lint
-npx --yes pnpm@11.21.0 typecheck
-npx --yes pnpm@11.21.0 test
-npx --yes pnpm@11.21.0 test:e2e
-npx --yes pnpm@11.21.0 build
+mise exec -- pnpm lint
+mise exec -- pnpm typecheck
+mise exec -- pnpm test
+mise exec -- pnpm test:e2e
+mise exec -- pnpm build
+mise exec -- pnpm audit --prod
 ```

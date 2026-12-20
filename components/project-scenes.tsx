@@ -1,15 +1,20 @@
-import type { PreviewKind } from "@/lib/content";
+import "./project-scenes.css";
+
+import type { Locale, PreviewKind } from "@/lib/content";
 
 interface ProjectSceneProps {
   kind: PreviewKind;
+  locale: Locale;
 }
 
-function AtlasScene() {
+function AtlasScene({ locale }: { locale: Locale }) {
   return (
     <div className="scene scene-atlas">
-      <div className="scene-kicker">Morning brief · 08:30 CET</div>
+      <div className="scene-kicker">
+        {locale === "en" ? "Morning brief · 08:30 CET" : "Point du matin · 8 h 30"}
+      </div>
       <div className="atlas-headline">
-        <span>Rates stay in focus</span>
+        <span>{locale === "en" ? "Rates in focus" : "Zoom sur les taux"}</span>
         <span className="scene-chip">3 sources</span>
       </div>
       <svg viewBox="0 0 280 62" aria-hidden="true">
@@ -21,51 +26,58 @@ function AtlasScene() {
         <circle cx="229" cy="18" r="3.5" />
       </svg>
       <div className="atlas-watchlist">
-        <span>EUR/USD</span><b>+0.42%</b><span>UST 10Y</span><b>4.21%</b>
+        <span>EUR/USD</span><b>{locale === "en" ? "+0.42%" : "+0,42 %"}</b>
+        <span>UST 10Y</span><b>{locale === "en" ? "4.21%" : "4,21 %"}</b>
       </div>
     </div>
   );
 }
 
-function BoundaryScene() {
+function BoundaryScene({ locale }: { locale: Locale }) {
+  const allowed = locale === "en" ? "allowed" : "autorisé";
   return (
     <div className="scene scene-boundary">
-      <div className="scene-kicker">Live policy audit</div>
+      <div className="scene-kicker">{locale === "en" ? "Live policy audit" : "Audit en direct"}</div>
       <div className="policy-row">
         <span className="status-dot status-safe" />
         <span>filesystem.read_file</span>
-        <b>allowed</b>
+        <b>{allowed}</b>
       </div>
       <div className="policy-row is-blocked">
         <span className="status-dot" />
         <span>shell.execute</span>
-        <b>blocked</b>
+        <b>{locale === "en" ? "blocked" : "bloqué"}</b>
       </div>
       <div className="policy-row">
         <span className="status-dot status-safe" />
         <span>github.list_issues</span>
-        <b>allowed</b>
+        <b>{allowed}</b>
       </div>
       <div className="policy-footer">
-        <span>deny-by-default</span>
-        <span>03 events</span>
+        <span>{locale === "en" ? "deny-by-default" : "refus par défaut"}</span>
+        <span>{locale === "en" ? "03 events" : "03 événements"}</span>
       </div>
     </div>
   );
 }
 
-function TraceScene() {
+function TraceScene({ locale }: { locale: Locale }) {
   return (
     <div className="scene scene-trace">
-      <div className="scene-kicker">Ask your documents</div>
-      <div className="trace-question">What changed in the latest report?</div>
+      <div className="scene-kicker">{locale === "en" ? "Ask your documents" : "Interroger mes documents"}</div>
+      <div className="trace-question">
+        {locale === "en" ? "What changed this quarter?" : "Quel bilan pour ce trimestre ?"}
+      </div>
       <div className="trace-answer">
-        Revenue increased while operating costs remained stable
-        <sup>1</sup>. The outlook was revised upward<sup>2</sup>.
+        {locale === "en" ? (
+          <>Revenue grew<sup>1</sup> while operating costs remained stable<sup>2</sup>.</>
+        ) : (
+          <>Le chiffre d’affaires a augmenté<sup>1</sup> et les coûts sont restés stables<sup>2</sup>.</>
+        )}
       </div>
       <div className="trace-metrics">
-        <span><b>94%</b> faithfulness</span>
-        <span><b>82ms</b> retrieval</span>
+        <span><b>94%</b>{locale === "en" ? "faithfulness" : "fidélité"}</span>
+        <span><b>82 ms</b>{locale === "en" ? "retrieval" : "recherche"}</span>
       </div>
     </div>
   );
@@ -79,7 +91,7 @@ function CulpritScene() {
         <b>~/project</b>
       </div>
       <div className="terminal-copy">
-        <p><i>$</i> culprit run --good v1.2.0 --bad HEAD</p>
+        <p><i>$</i> culprit run --good v1.2.0 <span className="whitespace-nowrap">--bad HEAD</span></p>
         <p><span>●</span> testing 8f2c1a7 <em>bad</em></p>
         <p><span>●</span> testing 19d08bf <strong>good</strong></p>
         <p className="terminal-result">first bad commit · 8f2c1a7</p>
@@ -115,14 +127,14 @@ function RaytracerScene() {
   );
 }
 
-export function ProjectScene({ kind }: ProjectSceneProps) {
+export function ProjectScene({ kind, locale }: ProjectSceneProps) {
   switch (kind) {
     case "atlas":
-      return <AtlasScene />;
+      return <AtlasScene locale={locale} />;
     case "boundary":
-      return <BoundaryScene />;
+      return <BoundaryScene locale={locale} />;
     case "trace":
-      return <TraceScene />;
+      return <TraceScene locale={locale} />;
     case "culprit":
       return <CulpritScene />;
     case "raytracer":

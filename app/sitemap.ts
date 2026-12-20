@@ -1,13 +1,17 @@
 import type { MetadataRoute } from "next";
 
-import { siteUrl } from "@/lib/site";
+import { paths, siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: siteUrl.toString(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+  const languages = {
+    en: new URL(paths.en, siteUrl).toString(),
+    fr: new URL(paths.fr, siteUrl).toString(),
+  };
+
+  return Object.values(languages).map((url) => ({
+    url,
+    changeFrequency: "monthly",
+    priority: 1,
+    alternates: { languages },
+  }));
 }

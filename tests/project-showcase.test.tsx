@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { ProjectShowcase } from "@/components/project-showcase";
@@ -12,7 +12,7 @@ describe("ProjectShowcase", () => {
       const link = screen.getByRole("link", { name: new RegExp(`^${project.name}:`) });
       expect(link).toHaveAttribute("href", project.url);
       expect(link).toHaveAttribute("target", "_blank");
-      expect(screen.getByText(project.description, { exact: false })).toBeVisible();
+      expect(screen.getByText(project.description.en, { exact: false })).toBeVisible();
     }
   });
 
@@ -43,5 +43,20 @@ describe("ProjectShowcase", () => {
     await waitFor(() => {
       expect(screen.queryByTestId("project-preview")).not.toBeInTheDocument();
     });
+  });
+
+  it("keeps the new preview when the previous link scrolls out in the same frame", () => {
+    render(<ProjectShowcase projects={projects} />);
+    const atlas = screen.getByRole("link", { name: /^Atlas:/ });
+    const trace = screen.getByRole("link", { name: /^Trace:/ });
+    fireEvent.pointerEnter(atlas, { pointerType: "mouse" });
+    expect(screen.getByTestId("project-preview")).toHaveTextContent("Atlas");
+
+    act(() => {
+      fireEvent.pointerEnter(trace, { pointerType: "mouse" });
+      fireEvent.scroll(window);
+    });
+
+    expect(screen.getByTestId("project-preview")).toHaveTextContent("Trace");
   });
 });

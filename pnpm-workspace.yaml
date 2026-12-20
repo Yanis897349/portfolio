@@ -1,5 +1,2 @@
 allowBuilds:
   unrs-resolver: true
-minimumReleaseAgeExclude:
-  - framer-motion@13.1.0
-  - motion@13.1.0

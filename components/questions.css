@@ -1,0 +1,107 @@
+.questions {
+  display: grid;
+  gap: --spacing(2);
+  font-size: 0.9375rem;
+  line-height: calc(24 / 15);
+  --bubble: 1.375rem;
+}
+
+.questions summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: var(--control);
+  gap: --spacing(3);
+  padding: --spacing(2.5) --spacing(4);
+  border-radius: var(--bubble);
+  background: var(--tint);
+  color: var(--ink);
+  font-weight: 500;
+  transition: background-color 160ms ease, border-radius 210ms var(--ease-out), transform 170ms var(--ease-out);
+}
+
+.questions summary:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--tint), var(--accent) 7%);
+}
+
+.questions summary:active { transform: scale(.98); }
+.questions details[open] summary { border-bottom-left-radius: --spacing(1); }
+
+.questions summary span {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.questions summary span::before,
+.questions summary span::after {
+  grid-area: 1 / 1;
+  content: "";
+  width: .75rem;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.questions summary span::after {
+  transform: rotate(90deg);
+  transition: transform 260ms var(--ease-spring);
+}
+
+.questions details[open] summary span::after { transform: rotate(0); }
+
+.reply {
+  display: flex;
+  align-items: end;
+  justify-content: end;
+  gap: --spacing(2);
+  padding-block: --spacing(3) --spacing(2);
+}
+
+.reply p {
+  padding: --spacing(3) --spacing(4);
+  border-radius: var(--bubble) var(--bubble) --spacing(1) var(--bubble);
+  color: #fff;
+  background: light-dark(#335bc6, #355fcc);
+  max-width: min(29rem, 79%);
+  text-wrap: pretty;
+  scroll-margin-top: var(--scroll-offset);
+  transform-origin: right bottom;
+  transform: translateY(6px) scale(.97);
+  transition: transform 300ms var(--ease-out);
+}
+
+.reply a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #ffffff8f;
+  text-underline-offset: .18em;
+  white-space: nowrap;
+}
+
+.reply a:hover { text-decoration-color: currentColor; }
+.reply a:focus-visible { outline-color: currentColor; }
+.reply svg { display: inline-block; vertical-align: -.1em; }
+.reply img {
+  width: --spacing(8);
+  height: auto;
+  flex: none;
+  border-radius: 50%;
+  transform: scale(.7);
+  transition: transform 300ms var(--ease-spring);
+}
+
+.questions details[open] .reply :is(img, p) { transform: none; }
+
+@container page (width < 36rem) {
+  .reply p { max-width: calc(100% - --spacing(10)); }
+}
+
+@container page (width < 20rem) {
+  .reply p { max-width: 100%; padding: --spacing(2); }
+  .reply img { display: none; }
+  .questions summary { padding: --spacing(2); gap: --spacing(1); }
+}

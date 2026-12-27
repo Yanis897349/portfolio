@@ -17,16 +17,20 @@ export function ExpandRoles({ locale }: { locale: Locale }) {
   }, []);
 
   function toggle() {
-    for (const role of document.querySelectorAll<HTMLDetailsElement>("#roles details")) {
-      role.open = !expanded;
-    }
+    const roles = document.querySelectorAll<HTMLDetailsElement>("#roles details");
+    const open = Array.from(roles).some(role => !role.open);
+    roles.forEach(role => { role.open = open; });
+    setExpanded(open);
   }
 
   return (
-    <button className="expand-roles" type="button" onClick={toggle} aria-controls="roles">
-      {locale === "en"
-        ? (expanded ? "Collapse all" : "Expand all")
-        : (expanded ? "Tout replier" : "Tout déplier")}
+    <button className="expand-roles" type="button" onClick={toggle} aria-controls="roles" aria-expanded={expanded}>
+      <span aria-hidden={expanded}>{locale === "en" ? "Expand all" : "Tout déplier"}</span>
+      <span aria-hidden={!expanded}>{locale === "en" ? "Collapse all" : "Tout replier"}</span>
+      <svg width="15" height="16" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" aria-hidden="true">
+        <path d="m4.5 5.5 3.5-3.25 3.5 3.25" />
+        <path d="m4.5 10.5 3.5 3.25 3.5-3.25" />
+      </svg>
     </button>
   );
 }

@@ -11,14 +11,14 @@ export const links = {
   dexera: "https://usedexera.com/",
   zenask: "https://www.linkedin.com/company/zenask/",
   epitech: "https://www.epitech.eu/",
-  beijing: "https://en.bjtu.edu.cn/",
+  beijing: "https://bjtu.edu.cn/",
 } as const;
 
 export const profile = {
   name: "Yanis Kernoua",
   role: {
-    en: "Software engineer · Co-founder of Dexera",
-    fr: "Ingénieur logiciel · Cofondateur de Dexera",
+    en: "Software engineer and co-founder of Dexera",
+    fr: "Ingénieur logiciel et cofondateur de Dexera",
   },
   title: {
     en: "Yanis Kernoua — Software Engineer & Co-founder of Dexera",
@@ -32,31 +32,41 @@ export const profile = {
 
 export const sections = [
   { id: "about", en: "About", fr: "À propos" },
-  { id: "experience", en: "Experience", fr: "Expérience" },
-  { id: "projects", en: "Projects", fr: "Projets" },
-  { id: "education", en: "Education", fr: "Formation" },
-  { id: "stack", en: "Stack", fr: "Compétences" },
+  { id: "experience", en: "Experience", fr: "Expérience", inset: true },
+  { id: "projects", en: "Projects", fr: "Projets", inset: true },
+  { id: "education", en: "Education", fr: "Formation", inset: true },
+  { id: "faq", en: "FAQ", fr: "FAQ" },
   { id: "contact", en: "Contact", fr: "Contact" },
 ] as const;
 
 export interface Project {
   readonly name: string;
   readonly description: Localized;
-  readonly language: string;
-  readonly url: string;
-  readonly previewKind: "atlas" | "boundary" | "trace" | "culprit" | "raytracer";
+  readonly technology: string;
+  readonly url?: string;
+  readonly previewKind: "vueling" | "atlas" | "boundary" | "trace" | "culprit" | "raytracer";
 }
 
 export type PreviewKind = Project["previewKind"];
 
 export const projects = [
   {
+    name: "Vueling Hackathon",
+    description: {
+      en: "On-device AI translation between cabin crew and passengers in real time.",
+      fr: "Traduction par IA en temps réel entre le personnel de bord et les passagers, directement sur l’appareil.",
+    },
+    // Illustrative stack for the on-device demo. The original tools are unconfirmed.
+    technology: "Whisper + ML Kit",
+    previewKind: "vueling",
+  },
+  {
     name: "Trace",
     description: {
       en: "Ask questions about local documents, check sources, and evaluate RAG performance.",
       fr: "Interroger des documents en local, vérifier les sources et évaluer la qualité du RAG.",
     },
-    language: "Go",
+    technology: "Go",
     url: "https://github.com/Yanis897349/trace",
     previewKind: "trace",
   },
@@ -66,7 +76,7 @@ export const projects = [
       en: "Track macroeconomic trends with watchlists and briefs that cite their sources.",
       fr: "Suivre les tendances macroéconomiques grâce à des listes de suivi et à des synthèses sourcées.",
     },
-    language: "Go",
+    technology: "Go",
     url: "https://github.com/Yanis897349/atlas",
     previewKind: "atlas",
   },
@@ -76,7 +86,7 @@ export const projects = [
       en: "A local firewall that checks MCP tool calls against your rules and logs each decision.",
       fr: "Un pare-feu local qui contrôle les appels aux outils MCP et consigne chaque décision.",
     },
-    language: "Rust",
+    technology: "Rust",
     url: "https://github.com/Yanis897349/boundary",
     previewKind: "boundary",
   },
@@ -86,7 +96,7 @@ export const projects = [
       en: "A command-line tool that uses Git bisect to find and explain the commit that broke a test.",
       fr: "Un outil en ligne de commande qui utilise Git bisect pour retrouver et expliquer la cause d’une régression.",
     },
-    language: "Rust",
+    technology: "Rust",
     url: "https://github.com/Yanis897349/culprit",
     previewKind: "culprit",
   },
@@ -96,7 +106,7 @@ export const projects = [
       en: "A CPU ray tracer with live scene previews, shadows, and reflections.",
       fr: "Un moteur de rendu par lancer de rayons sur CPU, avec prévisualisation, ombres et reflets.",
     },
-    language: "C++",
+    technology: "C++",
     url: "https://github.com/Yanis897349/raytracer",
     previewKind: "raytracer",
   },
@@ -138,7 +148,7 @@ export const experiences: readonly Experience[] = [
     location: remote,
     description: {
       en: "I integrated ad providers into Discover so teams could find, analyze, and share ads in one place. I cut duplicate API calls by about 30% and browsing latency by roughly 20% with caching and a CDN.",
-      fr: "J’ai intégré plusieurs sources de publicités à Discover pour faciliter la recherche, l’analyse et le partage des créations. La mise en cache et la diffusion des médias via un CDN ont réduit les appels redondants d’environ 30 % et la latence d’environ 20 %.",
+      fr: "J’ai intégré plusieurs sources de publicités à Discover pour faciliter la recherche, l’analyse et le partage des créations. La mise en cache et la diffusion des médias via un CDN ont réduit les appels redondants d’environ 30 % et la latence d’environ 20 %.",
     },
     logo: "/images/creaboost.png",
     url: "https://www.linkedin.com/company/creaboost/",
@@ -161,10 +171,10 @@ export const experiences: readonly Experience[] = [
     role: intern,
     start: "2024-09",
     end: "2024-12",
-    location: { en: "Paris, France · On-site", fr: "Paris, France · Sur site" },
+    location: { en: "On-site in Paris, France", fr: "Sur site à Paris, France" },
     description: {
       en: "I built a Next.js booking platform that handled over 50 appointments a month. It reduced scheduling errors by 80% and cut the time spent scheduling by 40%. I also set up hosting, DNS, and TLS.",
-      fr: "J’ai créé une plateforme de réservation en Next.js pour plus de 50 rendez-vous par mois. Elle a réduit les erreurs de planification de 80 % et le temps de gestion de 40 %. J’ai également configuré l’hébergement, le DNS et le chiffrement TLS.",
+      fr: "J’ai créé une plateforme de réservation en Next.js pour plus de 50 rendez-vous par mois. Elle a réduit les erreurs de planification de 80 % et le temps de gestion de 40 %. J’ai également configuré l’hébergement, le DNS et le chiffrement TLS.",
     },
     logo: "/images/mediaservice.png",
   },
@@ -173,7 +183,7 @@ export const experiences: readonly Experience[] = [
     role: { en: "Developer", fr: "Développeur" },
     start: "2021-12",
     end: "2023-12",
-    location: { en: "Paris, France · Remote", fr: "Paris, France · À distance" },
+    location: { en: "Remote from Paris, France", fr: "À distance depuis Paris, France" },
     description: {
       en: "I wrote custom trading indicators in C++ and Pine Script and integrated the TradingView and MetaTrader APIs for more than 10 clients.",
       fr: "J’ai créé des indicateurs de trading sur mesure en C++ et Pine Script et intégré les API de TradingView et MetaTrader pour plus de dix clients.",
@@ -217,8 +227,8 @@ export const certification = {
   url: "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
 } as const;
 
-export const stack = [
-  { en: "Languages", fr: "Langages", items: "TypeScript, Rust, Go, C/C++, Python, SQL, Pine Script" },
-  { en: "Web & data", fr: "Web et données", items: "Next.js, React, Node.js, PostgreSQL" },
-  { en: "Infrastructure", fr: "Infrastructure", items: "AWS, Docker, GitLab CI/CD, Cloudflare, DNS, SSL/TLS, CDN" },
+export const skills = [
+  "TypeScript", "Rust", "Go", "C/C++", "Python", "SQL", "Pine Script",
+  "Next.js", "React", "Node.js", "PostgreSQL",
+  "AWS", "Docker", "GitLab CI/CD", "Cloudflare", "DNS", "SSL/TLS", "CDN",
 ] as const;

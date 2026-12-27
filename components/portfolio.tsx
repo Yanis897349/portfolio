@@ -1,15 +1,14 @@
 import Image from "next/image";
-import Link from "next/link";
 
-import { CityClock } from "@/components/city-clock";
 import { ContactEmail } from "@/components/contact-email";
+import { Questions } from "@/components/questions";
 import { Education, Experience } from "@/components/history";
-import { GitHubIcon, Icon, LinkedInIcon, Sparkles } from "@/components/icons";
+import { GitHubIcon, Icon, LinkedInIcon, PaperPlane, Sparkles } from "@/components/icons";
+import { Introduction } from "@/components/introduction";
 import { ProjectShowcase } from "@/components/project-showcase";
-import { SectionIndex } from "@/components/section-index";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { certification, education, links, profile, projects, stack, type Locale } from "@/lib/content";
-import { paths, siteUrl } from "@/lib/site";
+import { PageControls } from "@/components/section-index";
+import { certification, education, links, profile, projects, skills, type Locale } from "@/lib/content";
+import { siteUrl } from "@/lib/site";
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -31,35 +30,21 @@ const personSchema = {
     recognizedBy: { "@type": "Organization", name: certification.issuer },
   },
   sameAs: [links.github, links.linkedin],
-  knowsAbout: stack.flatMap((group) => group.items.split(", ")),
+  knowsAbout: skills,
   knowsLanguage: ["fr", "en", "zh"],
 };
 
 function About({ locale }: { locale: Locale }) {
-  const dexera = (
-    <a className="brand dexera" href={links.dexera} target="_blank" rel="noreferrer">
-      <Image src="/images/dexera.png" width={18} height={18} alt="" unoptimized />
-      <span>
-        Dexera
-        <svg viewBox="0 0 52 5" fill="none" aria-hidden="true">
-          <path pathLength="1" d="M1 3.2Q23 -.3 51 3.5" stroke="currentColor" strokeLinecap="round" />
-        </svg>
-      </span>
-    </a>
-  );
-  const zenask = (
-    <a className="brand" href={links.zenask} target="_blank" rel="noreferrer">
-      <Image src="/images/zenask.png" width={18} height={18} alt="" unoptimized />
-      Zenask
-    </a>
-  );
-
   return (
     <section id="about" aria-labelledby="profile-name">
-      <header className="identity">
-        <div>
+      <header className="masthead">
+        <div className="identity">
           <h1 id="profile-name">
-            <a href="#top">{profile.name}<Sparkles /></a>
+            <a href="#top">
+              <Image className="avatar" src="/images/avatar.jpg" width={56} height={56} loading="eager" alt="" />
+              <span>{profile.name}</span>
+              <Sparkles />
+            </a>
           </h1>
           <p>{profile.role[locale]}</p>
         </div>
@@ -73,71 +58,12 @@ function About({ locale }: { locale: Locale }) {
           </a>
           <a href={links.resume} className="resume-link" download
             title={locale === "en" ? "Download résumé (PDF)" : "Télécharger le CV en anglais (PDF)"}>
-            {locale === "en" ? "Résumé" : "CV"} <Icon name="download" size={15} />
+            {locale === "en" ? "Résumé" : "CV"} <Icon name="download" size={14} />
           </a>
         </nav>
       </header>
 
-      <div className="intro">
-        {locale === "en" ? (
-          <>
-            <p>
-              I study software engineering at <a href={links.epitech} target="_blank" rel="noreferrer">Epitech</a> in Paris.
-              This year, I’m on exchange at <a href="#education">Beijing Jiaotong University</a>.
-            </p>
-            <p>
-              In 2021, I started writing custom trading indicators in C++ and Pine Script
-              for freelance clients. Now I lead development at {dexera}, where we’re building
-              a workspace to design and run trading strategies on-chain.
-            </p>
-            <p>
-              Before that, I co-founded {zenask}. We built AI sales agents for coaches and
-              bootstrapped the company to $50K in six months.
-            </p>
-          </>
-        ) : (
-          <>
-            <p>
-              J’étudie l’informatique à <a href={links.epitech} target="_blank" rel="noreferrer">Epitech</a>, à Paris.
-              Cette année, je suis en échange à{" "}
-              <a href="#education">Beijing Jiaotong University</a>.
-            </p>
-            <p>
-              En 2021, j’ai commencé à créer des indicateurs de trading sur mesure
-              en C++ et Pine Script pour mes clients en freelance. Aujourd’hui, je pilote le
-              développement de {dexera}, une plateforme pour concevoir et
-              exécuter des stratégies de trading on-chain.
-            </p>
-            <p>
-              Auparavant, j’ai cofondé {zenask}. Nous avons créé des agents commerciaux IA pour
-              les coachs et atteint 50 000 $ en six mois sans lever de fonds.
-            </p>
-          </>
-        )}
-      </div>
-    </section>
-  );
-}
-
-function Stack({ locale }: { locale: Locale }) {
-  return (
-    <section id="stack" aria-labelledby="stack-title">
-      <div className="section-heading">
-        <h2 id="stack-title">{locale === "en" ? "Stack" : "Compétences"}</h2>
-      </div>
-      <dl>
-        {stack.map((group) => (
-          <div key={group.en}>
-            <dt>{group[locale]}</dt><dd>{group.items}</dd>
-          </div>
-        ))}
-        <div>
-          <dt>{locale === "en" ? "AI" : "IA"}</dt>
-          <dd>{locale === "en"
-            ? "LLM agents, multi-model routing, RAG, MCP, evaluation"
-            : "Agents IA, routage multi-modèles, RAG, MCP, évaluation"}</dd>
-        </div>
-      </dl>
+      <Introduction locale={locale} />
     </section>
   );
 }
@@ -161,6 +87,15 @@ function Contact({ locale }: { locale: Locale }) {
         <a href={links.github} target="_blank" rel="noreferrer">GitHub <Icon name="arrow" size={14} /></a>
         <a href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn <Icon name="arrow" size={14} /></a>
       </div>
+      <div className="skyline" aria-hidden="true">
+        <Image src="/images/paris.png" width={1260} height={420} unoptimized alt="" />
+        <Image src="/images/beijing.png" width={1260} height={420} unoptimized alt="" />
+        <svg className="flight-path" viewBox="0 0 608 136" fill="none">
+          <path d="M218 47C242 10 304 20 301 39C298 56 277 45 291 29C311 6 361 13 390 49"
+            stroke="currentColor" strokeLinecap="round" strokeDasharray="2.5 4" />
+          <g transform="translate(319 9) rotate(32 10 10)"><PaperPlane /></g>
+        </svg>
+      </div>
     </footer>
   );
 }
@@ -173,23 +108,15 @@ export function Portfolio({ locale }: { locale: Locale }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replace(/</g, "\\u003c") }}
       />
       <div className="document-shell" id="top">
-        <div className="page-controls">
-          <SectionIndex locale={locale} />
-          <nav aria-label={locale === "en" ? "Language" : "Langue"} className="languages">
-            <Link href={paths.en} hrefLang="en" lang="en" aria-current={locale === "en" ? "page" : undefined}>EN</Link>
-            <Link href={paths.fr} hrefLang="fr" lang="fr" aria-current={locale === "fr" ? "page" : undefined}>FR</Link>
-          </nav>
-          <ThemeToggle locale={locale} />
-        </div>
+        <PageControls locale={locale} />
         <main>
           <About locale={locale} />
           <Experience locale={locale} />
           <ProjectShowcase projects={projects} locale={locale} />
           <Education locale={locale} />
-          <Stack locale={locale} />
+          <Questions locale={locale} />
         </main>
         <Contact locale={locale} />
-        <CityClock locale={locale} />
       </div>
     </>
   );

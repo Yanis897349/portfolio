@@ -6,11 +6,9 @@ const paths = {
   copy: "M8 10a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2ZM16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1",
   check: "m4 12 5 5L20 6",
   code: "M7 7 2 12l5 5m10-10 5 5-5 5M14.5 4l-5 16",
-  moon: "M20.7 14.4A9 9 0 0 1 9.6 3.3 9 9 0 1 0 20.7 14.4Z",
-  sun: "M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4",
   chevron: "m6 9 6 6 6-6",
-  swap: "M3 8h17m-4-4 4 4-4 4m5 4H4m4-4-4 4 4 4",
-  menu: "M3 5h18M3 12h14M3 19h10",
+  list: "M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5",
+  gallery: "M3 4a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM14 4a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1zM3 15a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM14 15a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1z",
 };
 
 export function Icon({ name, size = 16 }: { name: keyof typeof paths; size?: number }) {
@@ -37,6 +35,15 @@ export function Sparkles() {
       <path d="M8 5Q8 12 1 12Q8 12 8 19Q8 12 15 12Q8 12 8 5" />
       <path d="M17 0Q17 5 12 5Q17 5 17 10Q17 5 22 5Q17 5 17 0" />
       <path d="M19 14Q19 17.5 15.5 17.5Q19 17.5 19 21Q19 17.5 22.5 17.5Q19 17.5 19 14" />
+    </svg>
+  );
+}
+
+export function PaperPlane() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M2.5 9.3 21 3a.72.72 0 0 1 .92.91l-6.4 18.05a.72.72 0 0 1-1.32.08l-3.66-7.2 7.2-7.63-8.66 6.3-6.64-2.85a.72.72 0 0 1 .06-1.36Z" />
+      <path d="m9.1 15.5.55 4.42 1.88-2.04-1.5-2.95Z" opacity=".65" />
     </svg>
   );
 }

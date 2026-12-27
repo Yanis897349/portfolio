@@ -1,0 +1,182 @@
+.writing-status {
+  display: none;
+}
+
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .writing-status {
+    position: absolute;
+    right: 0;
+    /* Share the role line on desktop and the contact line on phones. */
+    bottom: calc(100% + var(--intro-gap) + (--spacing(6) - var(--control)) / 2);
+    display: grid;
+    min-height: var(--control);
+    align-items: center;
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: opacity 180ms ease, visibility 180ms;
+  }
+
+  .intro[data-state="typing"] .writing-status {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .writing-status > span {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: --spacing(1.5);
+    opacity: 0;
+    transform: translateY(.3rem);
+    transition: opacity 130ms ease, transform 180ms var(--ease-out);
+  }
+
+  .intro:not([data-phase="correcting"]) .writing-status:not(:hover, :focus-visible) .writing,
+  .intro[data-phase="correcting"] .writing-status:not(:hover, :focus-visible) .correcting,
+  .writing-status:is(:hover, :focus-visible) .skip {
+    opacity: 1;
+    transform: none;
+  }
+
+  .writing-status svg {
+    width: 1rem;
+    fill: none;
+    stroke: var(--accent);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.65;
+  }
+
+  .intro[data-state="typing"] .writing path:first-child {
+    animation: pencil 820ms ease-in-out infinite;
+  }
+
+  .intro[data-phase="correcting"] .correcting svg {
+    animation: erase 140ms ease-in-out 3 330ms;
+  }
+
+  .intro[data-state="typing"] .writing span {
+    color: transparent;
+    background: linear-gradient(105deg, var(--muted) 35%, var(--ink) 50%, var(--muted) 65%) 100% / 250% 100%;
+    background-clip: text;
+    animation: glint 1.5s ease-in-out infinite;
+  }
+
+  .writing-status .skip { color: var(--accent); }
+
+  @container page (width < 41rem) {
+    .writing-status { bottom: calc(100% + var(--intro-gap)); }
+  }
+
+  @container page (width < 22rem) {
+    .writing-status svg { display: none; }
+  }
+
+  @container page (width < 20rem) {
+    .writing-status { display: none; }
+  }
+
+  /* Reserve the complete introduction at first paint. Fall back if hydration is late. */
+  body:not(:has(:target)) .intro:not([data-state], :focus-within) {
+    animation: wait-for-typing 900ms step-end;
+  }
+
+  .intro[data-state="typing"] .word:not([data-done]) {
+    color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .intro[data-state="typing"] .letters { position: relative; }
+
+  .intro[data-state="typing"] a:has(.word:not([data-done])) {
+    text-decoration-line: none;
+    text-decoration-color: transparent;
+    transition: none;
+    pointer-events: none;
+  }
+
+  .intro[data-state="typing"] .brand:not(:has([data-typed], [data-done])) img,
+  .intro[data-state="typing"] .dexera:not(:has([data-done])) svg {
+    opacity: 0;
+  }
+
+  .intro[data-state="typing"] .brand:has([data-typed], [data-done]) img {
+    animation: print-mark 420ms var(--ease-out);
+  }
+
+  .intro[data-state="typing"] .dexera:has([data-done]) path {
+    stroke-dasharray: 1;
+    animation: underline 470ms var(--ease-out);
+  }
+
+  .intro [data-typed] {
+    position: absolute;
+    left: 0;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .intro .word:not([data-done]) [data-typed] {
+    color: var(--body);
+    padding-right: .16em;
+  }
+
+  .intro .word:not([data-done]) [data-typed]::before { content: attr(data-typed); }
+
+  .intro .word:not([data-done]) [data-typed]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(var(--accent) 0 0) right center / 1.5px 1.05em no-repeat;
+    animation: blink 650ms ease-in-out infinite alternate;
+  }
+
+  .intro[data-state="typing"] [data-done="stream"] .letters {
+    animation: resolve-ink 245ms var(--ease-out);
+  }
+
+  /* Each word provides its own track, including after a line break or resize. */
+  .intro [data-done="stream"] [data-typed] {
+    inset: 0;
+    animation: follow-word var(--beat) linear;
+  }
+
+  .intro [data-done="stream"] [data-typed]::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: .37em;
+    height: .37em;
+    margin-left: .08em;
+    translate: 0 -50%;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+}
+
+@keyframes pencil {
+  25%, 65% { transform: translate(1px, -1px); }
+  45% { transform: translate(-1px, 1px); }
+  85% { transform: translate(2px, 1px); }
+}
+@keyframes glint { to { background-position-x: 0; } }
+@keyframes erase { 50% { transform: translateX(-2px); } }
+@keyframes wait-for-typing { from { opacity: 0; pointer-events: none; } }
+@keyframes blink { to { opacity: 0.25; } }
+@keyframes follow-word { from { transform: translateX(-100%); } }
+@keyframes resolve-ink {
+  from { color: transparent; text-shadow: 0 0 .2em var(--accent); }
+  65% { text-shadow: 0 0 .04em transparent; }
+}

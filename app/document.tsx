@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Newsreader } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
 import { profile, type Locale } from "@/lib/content";
@@ -7,7 +7,9 @@ import { paths, siteUrl } from "@/lib/site";
 
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], display: "swap" });
+// A late font swap can rewrap the introduction while someone is reading it.
+const geist = Geist({ subsets: ["latin"], display: "optional" });
+const newsreader = Newsreader({ subsets: ["latin"], display: "swap", variable: "--font-newsreader" });
 
 export function pageMetadata(locale: Locale): Metadata {
   const title = profile.title[locale];
@@ -32,7 +34,7 @@ export function pageMetadata(locale: Locale): Metadata {
   };
 }
 
-// Restore an explicit theme before first paint. With no preference, CSS follows the OS.
+// Only a saved choice can override the white default before the first paint.
 const themeScript = `try {
   const theme = localStorage.getItem("theme");
   if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
@@ -40,7 +42,11 @@ const themeScript = `try {
 
 export function Document({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   return (
-    <html lang={locale} className={geist.className} suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={`${geist.className} ${newsreader.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

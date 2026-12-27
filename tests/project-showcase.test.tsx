@@ -5,10 +5,15 @@ import { ProjectShowcase } from "@/components/project-showcase";
 import { projects } from "@/lib/content";
 
 describe("ProjectShowcase", () => {
-  it("renders every project as a descriptive GitHub link", () => {
+  it("links public projects to their repositories and keeps the hackathon local", () => {
     render(<ProjectShowcase projects={projects} />);
 
     for (const project of projects) {
+      if (!("url" in project)) {
+        expect(screen.queryByRole("link", { name: new RegExp(project.name) })).toBeNull();
+        expect(screen.getByText(project.name)).toBeVisible();
+        continue;
+      }
       const link = screen.getByRole("link", { name: new RegExp(`^${project.name}:`) });
       expect(link).toHaveAttribute("href", project.url);
       expect(link).toHaveAttribute("target", "_blank");
@@ -41,7 +46,7 @@ describe("ProjectShowcase", () => {
 
     fireEvent.blur(boundary);
     await waitFor(() => {
-      expect(screen.queryByTestId("project-preview")).not.toBeInTheDocument();
+      expect(screen.getByTestId("project-preview")).not.toBeVisible();
     });
   });
 
@@ -57,6 +62,18 @@ describe("ProjectShowcase", () => {
       fireEvent.scroll(window);
     });
 
+    expect(screen.getByTestId("project-preview")).toHaveTextContent("Trace");
+  });
+
+  it("keeps keyboard focus in control until the pointer moves", () => {
+    render(<ProjectShowcase projects={projects} />);
+    const trace = screen.getByRole("link", { name: /^Trace:/ });
+    const culprit = screen.getByRole("link", { name: /^Culprit:/ });
+
+    fireEvent.focus(culprit);
+    fireEvent.pointerEnter(trace, { pointerType: "mouse" });
+    expect(screen.getByTestId("project-preview")).toHaveTextContent("Culprit");
+    fireEvent.pointerMove(trace, { pointerType: "mouse" });
     expect(screen.getByTestId("project-preview")).toHaveTextContent("Trace");
   });
 });

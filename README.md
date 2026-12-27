@@ -5,9 +5,14 @@ A minimal English and French portfolio built with Next.js, TypeScript and Tailwi
 ## Content
 
 - English lives at `/` and French at `/fr`. Both pages and their social cards are generated at build time.
-- Edit roles, dates, projects, education and profile links in `lib/content.ts`. The bilingual introduction and contact copy live in `components/portfolio.tsx`.
+- Edit roles, dates, projects, education and profile links in `lib/content.ts`. The bilingual introduction and its typing sequence live in `components/introduction.tsx`. Edit the three questions and replies in `components/questions.tsx` and the contact copy in `components/portfolio.tsx`.
 - Replace `public/yanis-kernoua-resume.pdf` to update the download in both languages.
-- The header is text-only. The social cards use the Paris sketch. The city clock switches between Paris and Beijing.
+- The round header avatar and the browser icon both use `public/images/avatar.jpg`. The icon is generated at build time.
+- The footer pairs sketches of Paris and Beijing. Social cards use the Paris sketch.
+- The first visit opens on white. The half-filled circle beside EN and FR switches themes. Both languages share the saved choice. Language changes keep the current section.
+- Projects start as a list. Hover or focus any row on a wide screen to preview it. Vueling opens the gallery and the other five projects link to GitHub. The miniature interfaces use illustrative data.
+
+The FAQ, writing indicator, streaming text and reading rail take inspiration from [Rare UI](https://www.rareui.com/). See the [design notes](docs/design.md) for the motion choices and interaction checks.
 
 ## Development
 

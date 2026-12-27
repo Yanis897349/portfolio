@@ -36,10 +36,11 @@ export function ContactEmail({ locale }: { locale: Locale }) {
   return (
     <div className="contact-email">
       <a href={links.email} ref={link}>{email}</a>
-      <button type="button" aria-label={labels.copy} title={labels.copy} onClick={copyEmail}>
-        <Icon name={status === "copied" ? "check" : "copy"} />
+      <button type="button" aria-label={labels.copy} title={labels.copy} onClick={copyEmail} data-copied={status === "copied"}>
+        <Icon name="copy" />
+        <Icon name="check" />
       </button>
-      <span role="status" className="copy-feedback">{status && labels[status]}</span>
+      <span role="status" className="copy-feedback">{status && <span>{labels[status]}</span>}</span>
     </div>
   );
 }

@@ -1,0 +1,229 @@
+.project-views {
+  --inset: --spacing(1);
+  display: flex;
+  color: var(--muted);
+  position: relative;
+  isolation: isolate;
+  background: var(--tint);
+  border-radius: --spacing(3);
+}
+
+.project-views::before {
+  content: "";
+  position: absolute;
+  width: calc(50% - var(--inset));
+  inset: var(--inset) auto var(--inset) var(--inset);
+  background: light-dark(white, #41444a);
+  border-radius: --spacing(2);
+  box-shadow: 0 1px 3px #00000012, 0 0 0 1px #00000006;
+  z-index: -1;
+  transition: transform 230ms var(--ease-out);
+}
+
+.project-views:has(button:last-child[aria-pressed="true"])::before {
+  transform: translateX(100%);
+}
+
+.project-views button {
+  display: grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  border-radius: --spacing(2);
+}
+
+.project-views button:first-child { padding-inline-start: var(--inset); }
+.project-views button:last-child { padding-inline-end: var(--inset); }
+.project-views button:is(:hover, [aria-pressed="true"]) { color: var(--ink); }
+.project-views svg { transition: transform 200ms var(--ease-out); }
+.project-views button:active svg { transform: scale(0.85); }
+
+.all-projects {
+  width: fit-content;
+  margin-top: var(--heading-gap);
+}
+
+.project-row {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) auto 1rem;
+  grid-template-areas:
+    "title date icon"
+    "description description description";
+  min-width: 0;
+}
+
+.open-gallery {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: end;
+  align-items: start;
+  padding: calc(var(--row-padding) + --spacing(1)) var(--row-padding);
+  border-radius: inherit;
+  color: var(--muted);
+}
+
+.open-gallery svg { width: 1rem; height: 1rem; }
+.open-gallery:hover { color: var(--ink); }
+
+.floating-preview {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-height: 30rem) {
+  .floating-preview {
+    --preview-height: 15rem;
+    --preview-gap: --spacing(8);
+    position: fixed;
+    z-index: 3;
+    width: min(19rem, 50% - var(--column) / 2 - var(--preview-gap) - --spacing(4));
+    right: calc(50% + var(--column) / 2 + var(--preview-gap));
+    height: var(--preview-height);
+    top: 0;
+    translate: 0 clamp(1rem, var(--row-center) - var(--preview-height) / 2, 100dvh - var(--preview-height) - 1rem);
+    display: block;
+    transition: translate var(--travel) var(--ease-out), opacity 145ms ease, scale 180ms var(--ease-out),
+      display 145ms allow-discrete;
+    transform-origin: right center;
+  }
+
+  /* The margin is traversable, so moving onto the print doesn't dismiss it. */
+  .floating-preview::after {
+    position: absolute;
+    inset: 0 calc(var(--row-padding) - var(--preview-gap) - 1px) 0 100%;
+    content: "";
+  }
+
+  .floating-preview[hidden] {
+    display: none;
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.965;
+  }
+
+  @starting-style {
+    .floating-preview {
+      opacity: 0;
+      scale: 0.965;
+    }
+  }
+
+  .preview-paper {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    height: 100%;
+    padding: --spacing(2);
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    box-shadow: 0 0.75rem 2rem #1217350e, 0 2px 6px #1515100a;
+  }
+
+  .preview-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: --spacing(2);
+    line-height: 1.25;
+    padding: --spacing(3) --spacing(2) --spacing(1);
+    font-size: 0.8125rem;
+    font-weight: 540;
+  }
+
+  .preview-caption span:last-child {
+    color: var(--muted);
+    font-weight: 450;
+    white-space: nowrap;
+  }
+
+  @container page (width < 80rem) {
+    .preview-caption {
+      padding-inline: --spacing(1);
+      font-size: 0.75rem;
+    }
+  }
+}
+
+#projects[data-view="gallery"] .project-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: --spacing(8) --spacing(6);
+  margin-block: 0;
+}
+
+#projects[data-view="gallery"] .project-row {
+  container-type: inline-size;
+  margin: 0;
+  padding: 0;
+  grid-template-areas:
+    "picture picture picture"
+    "title date icon"
+    "description description description";
+  background: none;
+  column-gap: --spacing(2);
+}
+
+/* A project without an external link can use the space reserved for the arrow. */
+#projects[data-view="gallery"] .project-row:not(.project-link) .project-technology {
+  grid-column-end: -1;
+  justify-self: end;
+}
+
+.project-row .scene-frame {
+  grid-area: picture;
+  /* Give WebKit a definite width when the gallery changes column count. */
+  width: 100cqi;
+  aspect-ratio: 1.55;
+  margin-bottom: --spacing(3);
+  transition: transform 260ms var(--ease-out), box-shadow 260ms ease;
+}
+
+.project-row:focus-visible { outline-offset: 4px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .project-link:hover .scene-frame {
+    transform: translateY(-3px);
+    box-shadow: 0 0.5rem 1.5rem #1116200c;
+  }
+}
+
+.project-link:active .scene-frame {
+  transform: scale(0.98);
+  transition-duration: 95ms;
+}
+
+#projects[data-view="gallery"] .row-description {
+  margin-top: --spacing(1);
+}
+
+@container page (width < 75rem) {
+  .floating-preview { display: none; }
+}
+
+@container page (max-width: 38rem) {
+  #projects[data-view="gallery"] .project-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container page (width < 20rem) {
+  .project-row {
+    grid-template-columns: minmax(0, 1fr) 1rem;
+    grid-template-areas: "title icon" "date date" "description description";
+  }
+  #projects[data-view="gallery"] .project-row {
+    grid-template-areas: "picture picture" "title icon" "date date" "description description";
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .floating-preview .scene-frame,
+  .project-list > li {
+    animation: scene-enter 230ms var(--ease-out) both;
+  }
+}
+
+@keyframes scene-enter {
+  from { opacity: 0.3; transform: translateY(5px) scale(0.99); }
+}
